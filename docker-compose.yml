@@ -1,0 +1,50 @@
+# ============================================================
+# Text-to-CAD Agent · docker compose
+#
+#   cp .env.example .env    # 填好上游 LLM 三项
+#   docker compose up -d --build
+#   打开 http://localhost:30080/
+#
+# 两个服务共用同一个镜像，只是启动命令不同：
+#   litellm  把你的上游统一成 Responses API
+#   app      FastAPI 后端 + 静态前端
+# ============================================================
+services:
+  litellm:
+    build: .
+    command: >
+      litellm --config litellm_config.yaml --host 0.0.0.0 --port 4000
+    environment:
+      T2C_UPSTREAM_BASE_URL: ${T2C_UPSTREAM_BASE_URL:?请在 .env 里设置}
+      T2C_UPSTREAM_API_KEY: ${T2C_UPSTREAM_API_KEY:?请在 .env 里设置}
+      T2C_UPSTREAM_MODEL: ${T2C_UPSTREAM_MODEL:?请在 .env 里设置}
+      T2C_MASTER_KEY: ${T2C_MASTER_KEY:-sk-local}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:4000/health/liveliness"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      litellm:
+        condition: service_healthy
+    ports:
+      - "${T2C_PORT:-30080}:30080"
+    environment:
+      # 容器里没有 Claude Code CLI，直接走 codex 引擎，省掉首轮的降级探测
+      T2C_ENGINE: codex
+      T2C_BASE_URL: http://litellm:4000/v1
+      T2C_API_KEY: ${T2C_MASTER_KEY:-sk-local}
+      T2C_MODEL: t2c-model
+      T2C_CODEX_TIMEOUT: ${T2C_CODEX_TIMEOUT:-600}
+      T2C_MAX_REPAIR: ${T2C_MAX_REPAIR:-3}
+      T2C_MAX_REPAIR_ARTICULATED: ${T2C_MAX_REPAIR_ARTICULATED:-5}
+    volumes:
+      # 生成的模型与会话数据留在宿主机，容器重建不丢
+      - ./workspace:/app/workspace
+      - ./logs:/app/logs
+    restart: unless-stopped

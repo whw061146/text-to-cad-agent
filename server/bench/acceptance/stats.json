@@ -1,0 +1,126 @@
+{
+ "bracket-1": {
+  "ok": true,
+  "dir": "server/bench/.work/bracket-1",
+  "faces": 11462,
+  "watertight": true,
+  "components": 1,
+  "volume_cm3": 43.1,
+  "bbox_mm": [
+   80.0,
+   50.0,
+   60.0
+  ],
+  "sharp_ratio": 0.0102,
+  "step_faces": {
+   "PLANE": 36,
+   "CONE": 8,
+   "CYLINDER": 4,
+   "BSPLINE": 2
+  },
+  "fillet_evidence": 8
+ },
+ "enclosure-1": {
+  "ok": true,
+  "dir": "server/bench/.work/enclosure-1",
+  "faces": 34984,
+  "watertight": true,
+  "components": 1,
+  "volume_cm3": 46.7,
+  "bbox_mm": [
+   100.0,
+   70.0,
+   35.0
+  ],
+  "sharp_ratio": 0.0186,
+  "step_faces": {
+   "PLANE": 31,
+   "CYLINDER": 18,
+   "CONE": 22,
+   "TORUS": 6
+  },
+  "fillet_evidence": 28
+ },
+ "flange-1": {
+  "ok": true,
+  "dir": "server/bench/.work/flange-1",
+  "faces": 25224,
+  "watertight": true,
+  "components": 1,
+  "volume_cm3": 106.7,
+  "bbox_mm": [
+   120.0,
+   120.0,
+   12.0
+  ],
+  "sharp_ratio": 0.0,
+  "step_faces": {
+   "PLANE": 2,
+   "CONE": 14,
+   "TORUS": 2,
+   "CYLINDER": 8
+  },
+  "fillet_evidence": 16
+ },
+ "motor_mount-1": {
+  "ok": true,
+  "dir": "server/bench/.work/motor_mount-1",
+  "faces": 27764,
+  "watertight": true,
+  "components": 1,
+  "volume_cm3": 39.7,
+  "bbox_mm": [
+   80.0,
+   60.0,
+   30.6
+  ],
+  "sharp_ratio": 0.029,
+  "step_faces": {
+   "PLANE": 51,
+   "CONE": 35,
+   "CYLINDER": 18,
+   "TORUS": 1
+  },
+  "fillet_evidence": 36
+ },
+ "pulley_bracket-1": {
+  "ok": true,
+  "dir": "server/bench/.work/pulley_bracket-1",
+  "faces": 19670,
+  "watertight": false,
+  "components": 1,
+  "volume_cm3": null,
+  "bbox_mm": [
+   70.0,
+   50.0,
+   53.0
+  ],
+  "sharp_ratio": 0.0699,
+  "step_faces": {
+   "PLANE": 36,
+   "CONE": 26,
+   "CYLINDER": 26,
+   "BSPLINE": 8
+  },
+  "fillet_evidence": 26
+ },
+ "spring-1": {
+  "ok": true,
+  "dir": "server/bench/.work/spring-1",
+  "faces": 481350,
+  "watertight": true,
+  "components": 1,
+  "volume_cm3": 0.3,
+  "bbox_mm": [
+   20.8,
+   20.8,
+   60.0
+  ],
+  "sharp_ratio": 0.0003,
+  "step_faces": {
+   "BSPLINE": 1,
+   "PLANE": 2
+  },
+  "fillet_evidence": 0
+ }
+}

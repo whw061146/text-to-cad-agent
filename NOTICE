@@ -1,0 +1,78 @@
+Text-to-CAD Agent
+Copyright 2026 The Text-to-CAD Agent Authors
+
+This product includes software developed by the Text-to-CAD Agent Authors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+THIRD-PARTY COMPONENTS
+================================================================================
+
+The following third-party components are NOT covered by the Apache-2.0 license
+above. They are either bundled in this repository or declared as runtime
+dependencies in requirements.txt.
+
+--------------------------------------------------------------------------------
+1. SimpleCADAPI  —  GNU General Public License v2.0  ⚠ IMPORTANT
+--------------------------------------------------------------------------------
+    Package:  simplecadapi == 1.1.2.1
+    Upstream: https://github.com/NiJingzhe/SimpleCADAPI
+    License:  GPL-2.0
+
+    This project does NOT redistribute SimpleCADAPI; it is installed by pip
+    from PyPI at setup time (see requirements.txt). However, the CAD code this
+    system generates at runtime imports simplecadapi, and the modeling pipeline
+    cannot function without it.
+
+    GPL-2.0 is a copyleft license. Whether importing a GPL-2.0 Python library
+    from Apache-2.0 code creates a derivative work is a contested question that
+    has not been settled by courts. If you intend to use this project in a
+    commercial or closed-source product, obtain your own legal advice, or
+    replace the SimpleCADAPI layer with a permissively licensed alternative
+    (its underlying kernel, CadQuery, is Apache-2.0).
+
+--------------------------------------------------------------------------------
+2. Three.js  —  MIT License  (bundled)
+--------------------------------------------------------------------------------
+    Files:    static/vendor/three.module.js            (r165)
+              static/vendor/addons/controls/OrbitControls.js
+              static/vendor/addons/loaders/STLLoader.js
+              static/vendor/addons/loaders/GLTFLoader.js
+              static/vendor/addons/utils/BufferGeometryUtils.js
+              static/vendor/addons/environments/RoomEnvironment.js
+    Upstream: https://github.com/mrdoob/three.js
+    License:  MIT
+    Copyright (c) 2010-2024 three.js authors
+
+    Bundled rather than loaded from a CDN so the viewer works fully offline.
+
+--------------------------------------------------------------------------------
+3. urdf-loaders  —  Apache-2.0  (bundled)
+--------------------------------------------------------------------------------
+    Files:    static/vendor/urdf/URDFLoader.js
+              static/vendor/urdf/URDFClasses.js
+    Upstream: https://github.com/gkjohnson/urdf-loaders
+    License:  Apache-2.0
+    Copyright (c) Garrett Johnson
+
+    NOTE: these two files carry no license header in this repository. They were
+    identified by their exported API (URDFRobot / URDFJoint / URDFLink /
+    URDFCollider / URDFVisual / URDFMimicJoint), which matches urdf-loaders.
+    Before this repository is made public, restore the upstream Apache-2.0
+    header at the top of both files, or re-vendor them unmodified from upstream.
+
+--------------------------------------------------------------------------------
+4. Other runtime dependencies (installed via pip, not redistributed here)
+--------------------------------------------------------------------------------
+    CadQuery         Apache-2.0     https://github.com/CadQuery/cadquery
+    OCP / OCCT       LGPL-2.1       https://github.com/CadQuery/OCP
+    FastAPI          MIT            https://github.com/fastapi/fastapi
+    Uvicorn          BSD-3-Clause   https://github.com/encode/uvicorn
+    Pydantic         MIT            https://github.com/pydantic/pydantic
+    trimesh          MIT            https://github.com/mikedh/trimesh
+    NetworkX         BSD-3-Clause   https://github.com/networkx/networkx
+    jsonschema       MIT            https://github.com/python-jsonschema/jsonschema
+    LiteLLM          MIT            https://github.com/BerriAI/litellm
+    Rich             MIT            https://github.com/Textualize/rich
+
+    See each project's own distribution for the authoritative license text.

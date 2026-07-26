@@ -1,0 +1,73 @@
+# ============================================================
+# Text-to-CAD Agent · .gitignore
+#
+# 本仓库只收「核心系统」：server/ static/ .claude/skills/ docs/
+# 开发目录里其余内容（虚拟环境、运行产物、汇报材料、第三方仓库）
+# 一律不入库。改动此文件后请务必重新执行:
+#     git status --porcelain | head -50
+#     git count-objects -vH
+# 确认没有把大文件或敏感文件带进去。
+# ============================================================
+
+# ---- Python 运行环境与缓存 ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# ---- 运行时产物（每次跑都会重新生成）----
+# workspace/ 下是会话数据与 STL/STEP/GLB，单次生成可达 20MB+
+workspace/
+logs/
+shots/
+bench/artifacts/
+server/bench/.work/
+server/bench/results/
+*.stl
+*.step
+*.stp
+*.glb
+!static/**/*.glb
+
+# ---- 密钥与本地配置 ----
+.env
+.env.local
+*.local.json
+.claude/settings.local.json
+siflow_credentials*.json
+# 遗留脚本: SKILL.md 已明令禁止调用, 且内含本机 vscode-server 绝对路径
+.claude/skills/text-to-cad/scripts/codex_gen.sh
+# 死文件: 无人引用, 且内容是特定内网网关的 Claude Code 计费头剥离逻辑
+litellm_hooks.py
+
+# ---- 仅内部使用的材料，不开源 ----
+# 考核文档、内部调研（含内网 IP）、汇报 PPT（含论文 PDF，版权）、聊天截图
+考核.docx
+调研报告.md
+微信图片*.png
+thu.webp
+slides/
+demo-site/
+
+# ---- 第三方代码，应作为依赖而非源码入库 ----
+# assets/ros2_kortex 是上游 ROS2 驱动仓库（自带 .git）
+# morph-codesign/vendor 是 vendored 的另一套 text-to-cad
+assets/
+morph-codesign/
+research/
+
+# ---- 前端讲解页：不在本次开源范围内 ----
+# app.py:386 对 dist/ 的挂载是条件式的，缺了不影响主服务启动
+architecture-explainer/
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

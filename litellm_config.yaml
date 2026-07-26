@@ -1,0 +1,27 @@
+# LiteLLM 代理：把任意 OpenAI 兼容后端统一暴露成 Responses API
+#
+# 本文件不含任何密钥——全部从环境变量读取（LiteLLM 的 os.environ/ 语法）。
+# 复制 .env.example 为 .env 并填好后，run.sh 会自动加载。
+#
+#   T2C_UPSTREAM_MODEL     上游真实模型名，例：gpt-4o / qwen2.5-coder:32b
+#   T2C_UPSTREAM_BASE_URL  上游 /v1 地址，例：https://api.openai.com/v1
+#   T2C_UPSTREAM_API_KEY   上游密钥
+#   T2C_MASTER_KEY         本地代理自己的 key，仅回环使用，随便填
+#
+# 别名固定为 t2c-model：server/codex_api.py 的 T2C_MODEL 默认值与此对应，
+# 换上游模型只需改 .env，不用动代码。
+model_list:
+  - model_name: t2c-model
+    litellm_params:
+      # provider 单独声明：LiteLLM 的 os.environ/ 替换只在整个值以它开头时生效，
+      # 写成 "openai/os.environ/XXX" 不会被替换（会当成字面模型名，请求必失败）。
+      custom_llm_provider: openai
+      model: os.environ/T2C_UPSTREAM_MODEL
+      api_base: os.environ/T2C_UPSTREAM_BASE_URL
+      api_key: os.environ/T2C_UPSTREAM_API_KEY
+
+litellm_settings:
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/T2C_MASTER_KEY

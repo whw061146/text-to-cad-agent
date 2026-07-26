@@ -1,0 +1,179 @@
+[
+  {
+    "id": "flange",
+    "tier": "simple",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "材料", "decision": "铝合金，按机加工件设计"}],
+      "plan": {
+        "summary": "带 6 个螺栓孔的圆法兰盘，中心通孔，上下外缘倒圆",
+        "parameters": {
+          "outer_diameter_mm": 120,
+          "center_bore_diameter_mm": 50,
+          "thickness_mm": 12,
+          "bolt_circle_diameter_mm": 90,
+          "bolt_hole_diameter_mm": 9,
+          "bolt_hole_count": 6,
+          "outer_edge_fillet_mm": 2,
+          "bore_chamfer_mm": 1
+        },
+        "steps": [
+          "做 φ120×12 的圆盘",
+          "中心挖 φ50 通孔",
+          "在 φ90 分布圆上等分挖 6 个 φ9 通孔",
+          "外缘上下棱倒 R2 圆角，中心孔口倒 1mm 角"
+        ],
+        "risks": ["孔口倒角的谓词要用半径区分中心孔与螺栓孔"],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  },
+  {
+    "id": "bracket",
+    "tier": "simple",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "壁厚", "decision": "6mm，钣金折弯件"}],
+      "plan": {
+        "summary": "L 型角码支架，两个方向各有安装孔，带三角加强筋",
+        "parameters": {
+          "leg_a_length_mm": 80,
+          "leg_b_length_mm": 60,
+          "width_mm": 50,
+          "thickness_mm": 6,
+          "hole_diameter_mm": 6.5,
+          "rib_thickness_mm": 5,
+          "corner_fillet_mm": 4
+        },
+        "steps": [
+          "做两块互相垂直的板并 union 成 L 形",
+          "每条腿上挖 2 个 φ6.5 安装孔",
+          "在内角加一片三角加强筋，必须与两块板都相交",
+          "外轮廓竖棱倒 R4 圆角，孔口倒角"
+        ],
+        "risks": ["加强筋悬空会导致多连通体"],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  },
+  {
+    "id": "enclosure",
+    "tier": "standard",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "工艺", "decision": "注塑件，壁厚均匀 2.5mm"}],
+      "plan": {
+        "summary": "开顶电子设备外壳，四角有带盲孔的立柱，四周圆角",
+        "parameters": {
+          "outer_width_mm": 100,
+          "outer_depth_mm": 70,
+          "outer_height_mm": 35,
+          "wall_thickness_mm": 2.5,
+          "corner_fillet_mm": 5,
+          "boss_diameter_mm": 8,
+          "boss_hole_diameter_mm": 2.5,
+          "boss_height_mm": 20
+        },
+        "steps": [
+          "做外形长方体并倒四角 R5 圆角",
+          "用 cadkit.hollow 开顶抽壳，壁厚 2.5mm",
+          "内部四角加 4 个 φ8 立柱，与侧壁相交",
+          "每个立柱顶部挖 φ2.5 盲孔",
+          "顶部开口边缘倒角"
+        ],
+        "risks": ["抽壳必须用 cadkit.hollow，shell_rsolid 有 bug"],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  },
+  {
+    "id": "motor_mount",
+    "tier": "standard",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "紧固", "decision": "用 M3 内六角螺钉固定"}],
+      "plan": {
+        "summary": "带轴承座的电机安装板，四角用真实 M3 螺钉固定",
+        "parameters": {
+          "plate_width_mm": 80,
+          "plate_depth_mm": 60,
+          "plate_thickness_mm": 8,
+          "boss_outer_diameter_mm": 28,
+          "boss_height_mm": 18,
+          "bore_diameter_mm": 22,
+          "bolt_spacing_x_mm": 60,
+          "bolt_spacing_y_mm": 40,
+          "corner_fillet_mm": 5,
+          "boss_root_fillet_mm": 2
+        },
+        "steps": [
+          "做安装板并 union 一个圆柱凸台",
+          "凸台中心挖 φ22 轴承孔",
+          "四角挖螺钉过孔",
+          "板四角倒 R5 圆角，凸台根部倒 R2 圆角，孔口倒角",
+          "用 cadkit.load_part 装 4 颗 iso4762_socket_head_cap_screw_m3x12，头部沉入 0.6mm"
+        ],
+        "risks": ["标准件必须与板真正相交才能保证单连通体"],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  },
+  {
+    "id": "pulley_bracket",
+    "tier": "standard",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "轴承", "decision": "608ZZ 深沟球轴承，φ22×7"}],
+      "plan": {
+        "summary": "带 608 轴承座的滑轮支架，U 型双耳结构",
+        "parameters": {
+          "base_width_mm": 70,
+          "base_depth_mm": 50,
+          "base_thickness_mm": 8,
+          "arm_height_mm": 45,
+          "arm_thickness_mm": 8,
+          "arm_gap_mm": 24,
+          "bearing_seat_diameter_mm": 22,
+          "bearing_width_mm": 7,
+          "fillet_mm": 3
+        },
+        "steps": [
+          "做底板，两侧立起两片对称的耳板形成 U 型",
+          "两耳板同轴挖 φ22 轴承座孔",
+          "底板挖 4 个安装孔",
+          "耳板顶部倒圆，底板与耳板交界处倒 R3 圆角",
+          "用 cadkit.load_part 装一个 bearing_608zz，沉入耳板保证连通"
+        ],
+        "risks": ["两耳板必须通过底板连成一体"],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  },
+  {
+    "id": "spring",
+    "tier": "advanced",
+    "spec": {
+      "kind": "static",
+      "assumptions": [{"topic": "线材", "decision": "φ2mm 弹簧钢丝"}],
+      "plan": {
+        "summary": "压缩螺旋弹簧，两端磨平",
+        "parameters": {
+          "wire_diameter_mm": 2,
+          "coil_mean_diameter_mm": 20,
+          "free_length_mm": 60,
+          "active_coils": 6,
+          "pitch_mm": 9
+        },
+        "steps": [
+          "用 helical_sweep_rsolid 以 φ2 圆形截面沿螺旋线扫掠",
+          "螺距 9mm，中径 20mm，总长 60mm",
+          "确认结果是单一连通体"
+        ],
+        "risks": [
+          "helical_sweep_rsolid 的 profile 是 Wire 不是 Face，且函数会自动把截面移到 radius 处，不要自己先 translate"
+        ],
+        "output_formats": ["stl", "step"]
+      }
+    }
+  }
+]

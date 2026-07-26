@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.5
+simplecadapi==1.1.2.1
+trimesh>=4.0
+# trimesh 的 split()/连通分量在复杂网格上会走 networkx 而不是 scipy 兜底,
+# 缺了它校验器会崩在 ModuleNotFoundError 上——简单模型看不出来, 复杂模型必炸。
+networkx>=3.0
+jsonschema>=4.0
+litellm[proxy]>=1.60
+rich>=14.0.0
