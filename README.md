@@ -121,11 +121,26 @@ cadkit.export_stl(part, "model.stl")
 4. **OCC 网格化偶发零面积退化面**，一个就足以判定不水密（加细容差无效）。
    `cadkit.export_stl()` 导出后自动修复。
 
+### 标准件库需要联网
+
+`cadkit.load_part()` 从 `api.step.parts` 拉真实 STEP 模型，缓存在 `.cache/step-parts/`。
+仓库里**不含**任何标准件模型文件。降级是三级的，且**可见**：
+
+```
+缓存命中 → 在线下载 → 参数化占位几何（同时记一条 assumption 告诉用户）
+```
+
+所以断网 / 内网环境也能跑，只是螺栓螺母之类会变成简化的占位几何，用户在参数卡里
+能看到降级原因。不想联网就直接 `T2C_STDPARTS=0`。
+
+出站请求有 host 白名单（只允许 `api.step.parts` 和 `media.githubusercontent.com`），
+下载的 STEP 会做 sha256 与包围盒合理性校验。
+
 ### 回滚开关
 
 ```bash
 T2C_ALLOW_FINISHING=0   # 退回改前行为（速查表恢复禁令）
-T2C_STDPARTS=0          # 标准件全走参数化占位
+T2C_STDPARTS=0          # 标准件全走参数化占位，完全不联网
 ```
 
 三块能力互不牵连，哪块被基准测出有害就单独关掉。

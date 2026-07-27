@@ -52,6 +52,15 @@ sudo dnf install -y mesa-libGL libX11 libxcb expat
 缺了的典型症状是 `import cadquery` 时报
 `libGL.so.1: cannot open shared object file`。
 
+### 出站网络
+
+除了你配置的 LLM 上游，运行时还有一个**可选**的出站目标：标准件库
+`api.step.parts`（`cadkit.load_part()` 用，缓存在 `.cache/step-parts/`）。
+拿不到时会自动降级成参数化占位几何并记一条 assumption，**不会导致生成失败**。
+完全不想联网就设 `T2C_STDPARTS=0`。
+
+前端资源（Three.js 等）已全部内置在 `static/vendor/`，页面本身不依赖任何 CDN。
+
 ---
 
 ## 2. Docker
